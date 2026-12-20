@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Details Lightbox — [Your Full Name]</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="490c8a95c75f225b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0F19',
+        'on-surface': '#F9FAFB',
+        'surface-secondary': '#111827',
+        'on-surface-secondary': '#F9FAFB',
+        'surface-elevated': '#172033',
+        'on-surface-elevated': '#F9FAFB',
+        'electric-blue': '#3B82F6',
+        'on-electric-blue': '#080C16',
+        'electric-blue-soft': '#002E6A',
+        'on-electric-blue-soft': '#D8E2FF',
+        'cyan-accent': '#22D3EE',
+        'on-cyan-accent': '#080C16',
+        'cyan-soft': '#00363E',
+        'on-cyan-soft': '#A2EEFF',
+        'text-primary': '#F9FAFB',
+        'text-secondary': '#9CA3AF',
+        'text-muted': '#6B7280',
+        'border-subtle': '#273244',
+        'border-strong': '#37455C',
+        'success': '#10B981',
+        'on-success': '#052E21',
+        'error': '#F87171',
+        'on-error': '#1F0707',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'section-xl': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hubot Sans"', 'sans-serif'],
+        'headline': ['"Hubot Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-text-primary font-body antialiased overflow-x-hidden">
+
+  <div class="relative min-h-screen flex flex-col">
+
+    <!-- Background Context: Dimmed Selected Projects Section -->
+    <div aria-hidden="true" class="opacity-25 pointer-events-none select-none flex-1">
+      <header class="border-b border-border-subtle bg-surface h-16 flex items-center">
+        <div class="max-w-7xl mx-auto w-full px-gutter-md sm:px-page-margin lg:px-gutter-xl flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded bg-surface-secondary border border-border-subtle flex items-center justify-center font-mono text-mono-sm text-cyan-accent">&lt;/&gt;</span>
+            <span class="font-headline text-title-md text-text-primary">[Your Full Name]</span>
+          </div>
+          <div class="hidden lg:flex items-center gap-gutter-lg font-label text-label-md text-text-secondary">
+            <span>Home</span><span>About</span><span>Experience</span><span>Skills</span><span class="text-text-primary">Projects</span><span>Services</span><span>Contact</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin lg:px-gutter-xl py-section-sm">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-text-primary">Selected Projects</h2>
+          <p class="font-body text-body-md text-text-secondary">Some things I&#39;ve designed, developed, and brought to life.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <div class="bg-surface-secondary border border-border-subtle rounded-lg h-72"></div>
+          <div class="bg-surface-secondary border border-border-subtle rounded-lg h-72"></div>
+          <div class="bg-surface-secondary border border-border-subtle rounded-lg h-72"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Active Lightbox Overlay -->
+    <div id="lightbox-overlay" role="dialog" aria-modal="true" aria-labelledby="lb-title" class="relative lg:fixed inset-0 z-50 flex items-center justify-center p-gutter-md sm:p-gutter-lg bg-surface/80 backdrop-blur-md">
+      <div class="bg-surface-secondary border border-border-strong rounded-xl max-w-4xl w-full overflow-hidden flex flex-col">
+
+        <!-- Lightbox Header & Project Switcher -->
+        <div class="p-gutter-lg border-b border-border-subtle flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span id="lb-category" class="font-mono text-mono-sm px-gutter-sm py-1 rounded bg-electric-blue-soft text-on-electric-blue-soft">Full Stack / Backend</span>
+                <span class="font-mono text-mono-sm text-cyan-accent">Placeholder Case Study</span>
+              </div>
+              <h1 id="lb-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-text-primary">E-commerce Platform</h1>
+            </div>
+
+            <button id="lb-close-btn" type="button" aria-label="Close lightbox" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-secondary border border-border-subtle text-text-primary hover:bg-surface-elevated hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Interactive Switcher to preview any of the 5 projects in the lightbox -->
+          <div role="tablist" aria-label="Switch project preview" class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" role="tab" aria-selected="true" data-lb-project="ecommerce" class="lb-tab px-gutter-md py-1.5 rounded-full bg-electric-blue text-on-electric-blue font-label text-label-md transition-colors duration-state-change">E-commerce</button>
+            <button type="button" role="tab" aria-selected="false" data-lb-project="blog" class="lb-tab px-gutter-md py-1.5 rounded-full bg-surface border border-border-subtle text-text-secondary hover:text-text-primary font-label text-label-md transition-colors duration-state-change">Blog CMS</button>
+            <button type="button" role="tab" aria-selected="false" data-lb-project="stock" class="lb-tab px-gutter-md py-1.5 rounded-full bg-surface border border-border-subtle text-text-secondary hover:text-text-primary font-label text-label-md transition-colors duration-state-change">Stock Analysis</button>
+            <button type="button" role="tab" aria-selected="false" data-lb-project="ai" class="lb-tab px-gutter-md py-1.5 rounded-full bg-surface border border-border-subtle text-text-secondary hover:text-text-primary font-label text-label-md transition-colors duration-state-change">AI App</button>
+            <button type="button" role="tab" aria-selected="false" data-lb-project="task" class="lb-tab px-gutter-md py-1.5 rounded-full bg-surface border border-border-subtle text-text-secondary hover:text-text-primary font-label text-label-md transition-colors duration-state-change">Task Manager</button>
+          </div>
+        </div>
+
+        <!-- Lightbox Body: Image + Engineering Details -->
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left: 16:9 Screenshot -->
+          <div class="lg:col-span-7 bg-surface border-b lg:border-b-0 lg:border-r border-border-subtle flex flex-col justify-between">
+            <div class="aspect-video w-full overflow-hidden">
+              <img id="lb-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBG_ngaOrXkpkyNbbPixGesIurFk9Y_TPMlcdDwei15zpV8DUcOEQgefpZcra9phIJIuU4pIk6ei6k8jZ4pxOc_lN2fRZnrQj3VTD5uIYzDb9VjWjfGTYZGjTH6OPYdEX-aSm08mAJsmjp_-58ztIsxeaNcn34a6BJobreao7IO6ZgdkZHOskBQU380khaw4LoWjkbIGE5rQT0Sf98ympgopk5CK_Y8dR3EEdnA72v9JLuEbGzD15K32xLi" alt="E-commerce Platform interface preview" class="w-full h-full object-cover block" data-stitch-original-src="2f16d388d9c4eca5===../../images/project_ecommerce.jpg">
+            </div>
+            <div class="p-gutter-lg border-t border-border-subtle flex flex-col gap-gutter-sm">
+              <h2 class="font-label text-label-lg text-text-primary">Architecture &amp; Engineering Notes</h2>
+              <p id="lb-architecture" class="font-body text-body-sm text-text-secondary text-pretty">
+                Designed with modular domain boundaries separating catalog inventory, JWT-authenticated customer sessions, cart state persistence, and asynchronous order/payment webhooks.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Summary, Capabilities, Stack & Actions -->
+          <div class="lg:col-span-5 p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-label text-label-lg text-text-primary">Overview</h2>
+                <p id="lb-summary" class="font-body text-body-md text-text-secondary text-pretty">
+                  Scalable commerce backend with product catalog, JWT authentication, shopping cart, order management, and payment integration.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <h2 class="font-label text-label-lg text-text-primary">Key Capabilities</h2>
+                <ul id="lb-features" class="flex flex-col gap-gutter-xs font-body text-body-sm text-text-secondary">
+                  <li class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-body-md text-cyan-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>Backend architecture &amp; RESTful APIs</span></li>
+                  <li class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-body-md text-cyan-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>Product &amp; inventory management</span></li>
+                  <li class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-body-md text-cyan-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>Authentication &amp; shopping cart</span></li>
+                  <li class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-body-md text-cyan-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>Order lifecycle &amp; payment integration</span></li>
+                </ul>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-label text-label-lg text-text-primary">Technology Stack</h2>
+                <div id="lb-stack" class="flex flex-wrap gap-gutter-xs">
+                  <span class="font-mono text-mono-sm px-2.5 py-1 rounded bg-surface border border-border-subtle text-text-primary">Django</span>
+                  <span class="font-mono text-mono-sm px-2.5 py-1 rounded bg-surface border border-border-subtle text-text-primary">DRF</span>
+                  <span class="font-mono text-mono-sm px-2.5 py-1 rounded bg-surface border border-border-subtle text-text-primary">PostgreSQL</span>
+                  <span class="font-mono text-mono-sm px-2.5 py-1 rounded bg-surface border border-border-subtle text-text-primary">React</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Footer -->
+            <div class="pt-gutter-md border-t border-border-subtle flex flex-wrap items-center gap-gutter-sm">
+              <a href="#repo" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-surface border border-border-subtle font-label text-label-lg text-text-primary hover:border-border-strong transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-cyan-accent" aria-hidden="true">code</span>
+                <span>GitHub Repo</span>
+              </a>
+              <a href="#demo" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-electric-blue font-label text-label-lg text-on-electric-blue hover:bg-cyan-accent hover:text-on-cyan-accent transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                <span>Live Demo</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Closed State Banner (shown only if user clicks close) -->
+    <div id="lb-closed-notice" hidden class="fixed inset-0 z-40 flex items-center justify-center p-gutter-md">
+      <div class="bg-surface-secondary border border-border-strong rounded-lg p-gutter-lg flex flex-col items-center gap-gutter-md text-center max-w-sm">
+        <span class="font-headline text-headline-sm text-text-primary">Lightbox Closed</span>
+        <p class="font-body text-body-sm text-text-secondary">Click below to reopen the project details lightbox preview.</p>
+        <button id="lb-reopen-btn" type="button" class="px-gutter-lg py-2.5 rounded bg-electric-blue text-on-electric-blue font-label text-label-lg hover:bg-cyan-accent hover:text-on-cyan-accent transition-colors duration-state-change">Reopen Lightbox</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="2f16d388d9c4eca5===../../images/project_ecommerce.jpg|||dbaa29b8eb5ff6a7===../../images/project_blog.jpg|||e828b64888100ec4===../../images/project_stock.jpg|||32dd58df319af788===../../images/project_ai.jpg|||80e8a0a25573c137===../../images/project_task.jpg">
+    (function () {
+      var data = {
+        ecommerce: {
+          title: 'E-commerce Platform',
+          category: 'Full Stack / Backend',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBG_ngaOrXkpkyNbbPixGesIurFk9Y_TPMlcdDwei15zpV8DUcOEQgefpZcra9phIJIuU4pIk6ei6k8jZ4pxOc_lN2fRZnrQj3VTD5uIYzDb9VjWjfGTYZGjTH6OPYdEX-aSm08mAJsmjp_-58ztIsxeaNcn34a6BJobreao7IO6ZgdkZHOskBQU380khaw4LoWjkbIGE5rQT0Sf98ympgopk5CK_Y8dR3EEdnA72v9JLuEbGzD15K32xLi',
+          summary: 'Scalable commerce backend with product catalog, JWT authentication, shopping cart, order management, and payment integration.',
+          architecture: 'Designed with modular domain boundaries separating catalog inventory, JWT-authenticated customer sessions, cart state persistence, and asynchronous order/payment webhooks.',
+          features: ['Backend architecture & RESTful APIs', 'Product & inventory management', 'Authentication & shopping cart', 'Order lifecycle & payment integration'],
+          stack: ['Django', 'DRF', 'PostgreSQL', 'React']
+        },
+        blog: {
+          title: 'Blog Management System',
+          category: 'Backend',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrC1DF37qzyNISOk4Gdu9NgwrWJwB-f4wa6WL62v-3sb7k0zzFJx2gVlmeCpU4jbAvdvt0bmadqKlWKtXFOp80VcNgue1_1z0r9ojnqB6jgPDKsXKwF7gxXfYwhGEKcrQtCLkLQmJS6ZIYrvgS6qYk_9qNNKXTn6t5C4qqF2JLmIQNEqIdSZuEMNYMROSNqaILIiDGh1oceRG1C310zQXY_-hf9dCrARZsMAEeKCA4lgggBa4dgL',
+          summary: 'API-first publishing platform featuring role-based user authentication, full CRUD endpoints, and structured content management.',
+          architecture: 'Built around a clean FastAPI service layer with Pydantic schema validation, indexed PostgreSQL queries, and token-scoped author permissions.',
+          features: ['REST API with paginated endpoints', 'User authentication & role permissions', 'Full CRUD functionality', 'Structured content management'],
+          stack: ['Python', 'FastAPI', 'PostgreSQL']
+        },
+        stock: {
+          title: 'Stock Analysis Platform',
+          category: 'Data & Analytics',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBecfPuYGTx5SJSmmmnXEFRTXfEyPL4IU3gg6BC4n2-gamCWWLyYOdTUdG8_ezsXMhTEjbFJILJ6nn1kaZsQD-Uny7AOCBHaYpnbdgrBP-novJkdrt8nHehXS4eDfVx0itB5Rvo3UWTRrF-A1cJDZ5rqcU3JjevOk_5brToGR5Igp8Ofke7-9xDRFmbpYjSKTIKSwn47jJFkzql5Q80sP7tlAQZ5PFDGuIQ0ixewc37Tgds_ubB',
+          summary: 'Financial data pipeline with live market API ingestion, technical indicators, interactive charts, and portfolio visualization.',
+          architecture: 'Combines scheduled market data ingestion with Redis response caching so interactive frontend charts render smoothly without redundant upstream API calls.',
+          features: ['Financial data integration', 'Stock analytics & indicators', 'Interactive charts', 'Portfolio data visualization'],
+          stack: ['Python', 'Redis', 'React']
+        },
+        ai: {
+          title: 'AI-Powered Application',
+          category: 'AI & Automation',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBSxLgIptuK9bNP4M2zZ-Xdn5zhjeh57HVEWprKsMMl7zr8DFtBvKWyzKclHPcsgQ0atlC2i6q8dSFSMDAVQ1wYC_btC6jt9Yn1tYfDX4daLM1aomgHQwqkYHDwRmcBsbOFWNa1zxNFz_Zkh_G5Ld_YsbAKX80IYlqkAFRpnjAH3MBGJx5n1w_L9aoUqFcea_JtvtdHVR9cwJTln6aprSvbeIv_nCzrM5MYYL__hpoHWB8_Dg',
+          summary: 'Intelligent workflow automation service integrating LLM APIs, structured prompt pipelines, and background task queues.',
+          architecture: 'Orchestrates external AI model APIs behind resilient retry logic, structured JSON output validation, and containerized FastAPI workers.',
+          features: ['AI model integration', 'Reliable API communication', 'Intelligent workflow automation'],
+          stack: ['FastAPI', 'AI APIs', 'Docker']
+        },
+        task: {
+          title: 'Task Management Application',
+          category: 'Full Stack',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCRsF1e9Gjpxbf7lwV946UP2riV70NIgXKtFBWds3JgufiEkBE8qBSFZFGrP-QFKl-lqm22v_95Qe-K3EAFDzbjC_4o4usUx6JvKrNuuZ7mRoDbG7Vf1Lm9s2V8dW86lBIEh4JSjLDPwSTarHzc9HWe-a-YrYyWyXZjXhDg5TaWuC6gAJYaqA9DHu9aDpXTMdV63Z7pz8bTu-Bwj_ek4jyZ1SnSlA1j5vrexDy1D4RpJSfWPRA',
+          summary: 'Responsive productivity workspace with user management, sprint task tracking, status filters, and an analytics dashboard.',
+          architecture: 'Structured MVC backend with user-scoped task boards, optimistic UI status updates, and clean responsive grid layouts across mobile and desktop.',
+          features: ['User management & permissions', 'Task tracking & status filters', 'Summary dashboard', 'Responsive interface'],
+          stack: ['Django', 'JavaScript', 'SQLite']
+        }
+      };
+
+      var tabs = document.querySelectorAll('.lb-tab');
+      var titleEl = document.getElementById('lb-title');
+      var catEl = document.getElementById('lb-category');
+      var imgEl = document.getElementById('lb-image');
+      var summaryEl = document.getElementById('lb-summary');
+      var archEl = document.getElementById('lb-architecture');
+      var featEl = document.getElementById('lb-features');
+      var stackEl = document.getElementById('lb-stack');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-lb-project');
+          var item = data[key];
+          if (!item) return;
+
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'lb-tab px-gutter-md py-1.5 rounded-full bg-surface border border-border-subtle text-text-secondary hover:text-text-primary font-label text-label-md transition-colors duration-state-change';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'lb-tab px-gutter-md py-1.5 rounded-full bg-electric-blue text-on-electric-blue font-label text-label-md transition-colors duration-state-change';
+
+          titleEl.textContent = item.title;
+          catEl.textContent = item.category;
+          imgEl.src = item.image;
+          imgEl.alt = item.title + ' interface preview';
+          summaryEl.textContent = item.summary;
+          archEl.textContent = item.architecture;
+          featEl.innerHTML = item.features.map(function (f) {
+            return '<li class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-body-md text-cyan-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>' + f + '</span></li>';
+          }).join('');
+          stackEl.innerHTML = item.stack.map(function (s) {
+            return '<span class="font-mono text-mono-sm px-2.5 py-1 rounded bg-surface border border-border-subtle text-text-primary">' + s + '</span>';
+          }).join('');
+        });
+      });
+
+      var overlay = document.getElementById('lightbox-overlay');
+      var closeBtn = document.getElementById('lb-close-btn');
+      var closedNotice = document.getElementById('lb-closed-notice');
+      var reopenBtn = document.getElementById('lb-reopen-btn');
+
+      if (closeBtn && overlay && closedNotice) {
+        closeBtn.addEventListener('click', function () {
+          overlay.setAttribute('hidden', '');
+          closedNotice.removeAttribute('hidden');
+        });
+      }
+      if (reopenBtn && overlay && closedNotice) {
+        reopenBtn.addEventListener('click', function () {
+          closedNotice.setAttribute('hidden', '');
+          overlay.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
